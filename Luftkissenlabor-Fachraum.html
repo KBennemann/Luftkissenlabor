@@ -7,13 +7,13 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#17302d;font:16px system-ui}main{max-width:1120px;margin:auto;padding:24px}header{margin-bottom:20px}h1{font-size:clamp(2rem,5vw,3.8rem);margin:.1em 0;letter-spacing:-.05em}h2{font-size:1.15rem}p{line-height:1.5}small,output{color:#355a54}section,aside,details{background:white;border:1px solid #d5dfd8;border-radius:14px;padding:16px}details{margin-bottom:16px}summary{cursor:pointer;font-weight:650}.lab{display:grid;grid-template-columns: minmax(0,1fr) 260px;gap:14px}.scene{padding:0;overflow:hidden}canvas{touch-action:none;cursor:grab;display:block;width:100%;height:auto;background:#e4eeea}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px}button,select{background:#fff;border:1px solid #849e95;border-radius:8px;padding:8px 11px;color:inherit;font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#145a50;color:white}label{display:block;margin:12px 0}label[hidden]{display:none}input[type=range]{width:100%;accent-color:#145a50}.log{margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:8px 12px;border-bottom:1px solid #d5dfd8}th:first-child,td:first-child{text-align:left}.log h2{margin-top:0}@media(max-width:760px){.lab{grid-template-columns:1fr}}
 </style>
 <main>
-<header><small>EF PHYSIK · 2. NEWTONSCHES AXIOM</small><h1>Luftkissenlabor</h1><p>Wie beeinflussen Zugkraft und Gesamtmasse die Beschleunigung?</p></header>
-<details><summary>So führst du eine Messreihe durch</summary><p>Schalte das Gebläse ein. Stelle die Massen ein und löse den Haltemagneten. Die Uhr startet beim Loslassen. Zu jeder Lichtschranke erscheinen die Verdunkelungszeit und die Zeit vom Loslassen bis zur zeitlichen Mitte der Verdunkelung. Aus Blendenbreite geteilt durch Unterbrechungsdauer erhältst du die mittlere Geschwindigkeit während der Durchfahrt.</p><p><strong>Kraft ändern:</strong> Erhöhe die Zugmasse um 10 g und nimm zugleich 10 g vom Wagen. <strong>Masse ändern:</strong> Halte die Zugmasse gleich und ändere nur die Zusatzmasse. Übernimm nach jeder Fahrt die Messwerte und vergleiche die Läufe. Für den Start aus der Ruhe kannst du bei gleichmäßiger Beschleunigung mit der selbst berechneten Geschwindigkeit und der Zeit seit dem Loslassen a = v/t bestimmen.</p><p>Modell: starre, masselose Schnur, ideale Umlenkrolle und wahlweise eine ideale Bahn oder eine konstante Restreibung von 0,025 N entgegen der Bewegung. Die Reibung ist eine vereinfachte Modellannahme. Die Messung endet, bevor die Zugmasse aufsetzt.</p></details>
+<header><small>EF PHYSIK · 2. NEWTONSCHES AXIOM</small><h1>Fahrbahnlabor</h1><p>Wie beeinflussen Zugkraft und Gesamtmasse die Beschleunigung?</p></header>
+<details><summary>So führst du eine Messreihe durch</summary><p>Stelle die Massen ein und löse den Haltemagneten. Die Uhr startet beim Loslassen. Zu jeder Lichtschranke erscheinen die Verdunkelungszeit und die Zeit vom Loslassen bis zur zeitlichen Mitte der Verdunkelung. Aus Blendenbreite geteilt durch Unterbrechungsdauer erhältst du die mittlere Geschwindigkeit während der Durchfahrt.</p><p><strong>Kraft ändern:</strong> Erhöhe die Zugmasse um 10 g und nimm zugleich 10 g vom Wagen. <strong>Masse ändern:</strong> Halte die Zugmasse gleich und ändere nur die Zusatzmasse. Übernimm nach jeder Fahrt die Messwerte und vergleiche die Läufe. Für den Start aus der Ruhe kannst du bei gleichmäßiger Beschleunigung mit der selbst berechneten Geschwindigkeit und der Zeit seit dem Loslassen a = v/t bestimmen.</p><p>Modell: starre, masselose Schnur, ideale Umlenkrolle und wahlweise eine ideale Bahn oder eine konstante Restreibung von 0,025 N entgegen der Bewegung. Die Reibung ist eine vereinfachte Modellannahme. Die Lichtschranken erfassen die Messwerte vor dem Stoß. Der Wagen wird am Bahnende durch einen Anschlag gestoppt, kurz bevor die Zugmasse den Boden erreicht.</p></details>
 <div class="lab">
-<section class="scene" aria-label="Versuchsraum"><canvas tabindex="0" width="920" height="480" aria-label="Interaktiver 3D-Raum mit Luftkissenbahn, Wagen und Hängegewicht"></canvas>
-<div class="toolbar" aria-label="Kameraperspektiven"><button data-view="overview">Übersicht</button><button data-view="room">Fachraum</button><button data-view="side">Seite</button><button data-view="pulley">Umlenkrolle</button><button data-view="ride">Mitfahren</button></div>
+<section class="scene" aria-label="Versuchsraum"><canvas tabindex="0" width="920" height="480" aria-label="Interaktiver 3D-Raum mit Experimentierbahn, Wagen und Hängegewicht"></canvas>
+<div class="toolbar" aria-label="Kameraperspektiven"><button data-view="overview">Übersicht</button><button data-view="room">Fachraum</button><button data-view="windows">Fensterseite</button><button data-view="side">Seite</button><button data-view="pulley">Umlenkrolle</button><button data-view="ride">Mitfahren</button></div>
 <div class="toolbar" aria-label="Im Raum gehen"><button data-walk="a" aria-label="Nach links gehen">←</button><button data-walk="w" aria-label="Vorwärts gehen">↑</button><button data-walk="s" aria-label="Rückwärts gehen">↓</button><button data-walk="d" aria-label="Nach rechts gehen">→</button><small id="cameraHelp">Ziehen: umsehen · Pfeile oder WASD: gehen</small></div>
-<div class="toolbar"><button id="fan">Gebläse einschalten</button><button id="start" class="primary" disabled>Haltemagnet lösen</button><button id="sound" aria-pressed="true" title="Gebläsegeräusch ein- oder ausschalten">Ton an</button><button id="reset">Zurücksetzen</button><output id="status" aria-live="polite">Gebläse aus</output></div></section>
+<div class="toolbar"><button id="start" class="primary">Haltemagnet lösen</button><button id="reset">Zurücksetzen</button><output id="status" aria-live="polite">Bereit</output></div></section>
 <aside><h2>Versuchsaufbau</h2>
 <label>Zugmasse <output id="hangOut"></output><input id="hang" type="range" min="5" max="60" step="5" value="15"></label>
 <label>Zusatzmasse am Wagen <output id="extraOut"></output><input id="extra" type="range" min="0" max="250" step="5" value="30"></label>
@@ -74,22 +74,31 @@ const sliders = [18,36,54,72].map((position,i)=>{
 const controls = ["hang","extra","gates","blade","speed","friction"].map(byId).concat(sliders.map(g=>g.slider));
 const format = (n, digits=3) => n.toFixed(digits).replace(".",",");
 const frictionForce = .025;
-const limit = .88;
-let fan = false, trial = null, frame = 0, records = [];
+const roomWidth = 8.4;
+const frontWall = -3.6;
+const backWall = 9.0;
+const roomLength = backWall - frontWall;
+const roomCenter = (frontWall + backWall) / 2;
+const trackStart = -1.05;
+const sceneUnitsPerMeter = 2.15;
+const stopFace = 1.48;
+const limit = (stopFace - trackStart) / sceneUnitsPerMeter;
+let trial = null, frame = 0, records = [];
 function settings(){
   const hang = +byId("hang").value;
   const extra = +byId("extra").value;
   return {hang, extra,total:170+extra+hang, blade:+byId("blade").value,
     gates:sliders.slice(0,+byId("gates").value).map(g=>+g.slider.value/100), friction:byId("friction").checked?frictionForce:0, speed:+byId("speed").value};
 }
-const camera = {x:-1.6,y:1.57,z:2.85,yaw:2.71,pitch:-.19};
+const camera = {x:-3.69,y:1.67,z:.50,yaw:2.62,pitch:-.20};
 let view="free", travel=0, passed=0, pointer;
 const canvasHelp=byId("cameraHelp");
 const presets={
- overview:[-1.6,1.57,2.85,2.71,-.19],
- room:[-3.1,1.65,-.05,1.57,-.055],
- side:[0,1.26,2.3,Math.PI,-.13],
- pulley:[2.24,1.31,1.12,3.48,-.32]
+ overview:[-3.69,1.67,.50,2.62,-.20],
+ room:[-.03,1.73,8.60,Math.PI,-.065],
+ windows:[-.02,1.70,.80,0,-.05],
+ side:[-1.69,1.40,.31,Math.PI,-.17],
+ pulley:[.39,1.35,-.76,3.54,-.32]
 };
 function preset(name){
  view=name==="ride"?"ride":"free";
@@ -116,7 +125,7 @@ function walk(direction,step){
  if(view==="ride")return;
  const [forward,right]=direction;
  camera.x=Math.max(-3.55,Math.min(3.55,camera.x+step*(Math.sin(camera.yaw)*forward-Math.cos(camera.yaw)*right)));
- camera.z=Math.max(-3.1,Math.min(3.1,camera.z+step*(Math.cos(camera.yaw)*forward+Math.sin(camera.yaw)*right)));
+ camera.z=Math.max(-3.1,Math.min(backWall-.32,camera.z+step*(Math.cos(camera.yaw)*forward+Math.sin(camera.yaw)*right)));
  draw(travel,passed);
 }
 const directions={w:[1,0],ArrowUp:[1,0],s:[-1,0],ArrowDown:[-1,0],a:[0,-1],ArrowLeft:[0,-1],d:[0,1],ArrowRight:[0,1]};
@@ -143,8 +152,8 @@ function material(color, roughness=.8, metalness=0){
   return new THREE.MeshStandardMaterial({color,roughness,metalness});
 }
 const wall=material(0xe5e1d7), trim=material(0xece9df), metal=material(0x9caab2,.32,.5);
-const dark=material(0x303d48), wood=material(0xb78c60), benchTop=material(0x474f52), orange=material(0xde7e24);
-const glass=material(0xc5dcea,.35), board=material(0x24493e), frameMat=material(0xadb4b5);
+const dark=material(0x303d48), wood=material(0xb78c60), orange=material(0xde7e24);
+const glass=material(0xc5dcea,.35), frameMat=material(0xadb4b5);
 const cord=material(0x262727);
 function shape(geometry,mat,x,y,z,parent=scene){
  const mesh=new THREE.Mesh(geometry,mat);
@@ -171,81 +180,123 @@ for(let i=0;i<180;i++){
 }
 const tiles=new THREE.CanvasTexture(tile);
 tiles.wrapS=tiles.wrapT=THREE.RepeatWrapping;
-tiles.repeat.set(16,14);
+tiles.repeat.set(16,24);
 tiles.colorSpace=THREE.SRGBColorSpace;
 floorMat.color.set(0xffffff);
 floorMat.map=tiles;
-const floor=surface(8.4,7.2,0,0,0,floorMat);
+const floor=surface(roomWidth,roomLength,0,0,roomCenter,floorMat);
 floor.rotation.x=-Math.PI/2;
-surface(8.4,3.2,0,1.6,-3.6,wall);
-surface(8.4,3.2,0,1.6,3.6,wall,Math.PI);
-surface(7.2,3.2,-4.2,1.6,0,wall,Math.PI/2);
-surface(7.2,3.2,4.2,1.6,0,wall,-Math.PI/2);
-const ceiling=surface(8.4,7.2,0,3.18,0,trim);
+const brickCanvas=document.createElement("canvas");
+brickCanvas.width=512;brickCanvas.height=256;
+const masonry=brickCanvas.getContext("2d");
+masonry.fillStyle="#714b3b";masonry.fillRect(0,0,512,256);
+for(let row=0;row<8;row++)for(let col=-1;col<8;col++){
+  const shade=(row*31+col*13+97)%19;
+  masonry.fillStyle="rgb("+(143+shade)+","+(68+shade)+","+(47+shade)+")";
+  const x=col*64+(row%2)*32,y=row*32;
+  masonry.fillRect(x+1,y+1,62,30);
+  masonry.fillStyle="rgba(255,214,171,.13)";masonry.fillRect(x+2,y+2,60,2);
+}
+const brickTexture=new THREE.CanvasTexture(brickCanvas);
+brickTexture.wrapS=brickTexture.wrapT=THREE.RepeatWrapping;
+brickTexture.colorSpace=THREE.SRGBColorSpace;
+function brickWall(w,x,z,angle){
+  const tex=brickTexture.clone();tex.repeat.set(w/1.75,3.2/.64);tex.needsUpdate=true;
+  surface(w,3.2,x,1.6,z,new THREE.MeshStandardMaterial({map:tex,roughness:1}),angle);
+}
+brickWall(8.4,0,-3.6,0);
+brickWall(roomLength,-4.2,roomCenter,Math.PI/2);
+brickWall(roomLength,4.2,roomCenter,-Math.PI/2);
+surface(roomWidth,3.2,0,1.6,backWall,wall,Math.PI);
+const ceiling=surface(roomWidth,roomLength,0,3.18,roomCenter,trim);
 ceiling.rotation.x=Math.PI/2;
-for(const z of [-3.54,3.54])block(8.35,.11,.08,0,.055,z,trim);
-for(const x of [-4.14,4.14])block(.08,.11,7.08,x,.055,0,trim);
-for(const x of [-2.8,-1.34,.12]){
- block(1.33,1.46,.11,x,1.95,-3.51,trim);
- block(1.18,1.31,.04,x,1.95,-3.44,glass);
- block(.045,1.33,.06,x,1.95,-3.41,trim);
- block(1.22,.045,.06,x,1.95,-3.41,trim);
- block(1.43,.045,.23,x,1.205,-3.45,trim);
- for(const offset of [-.29,.29])for(const y of [1.62,2.28]){
-  const pane=material(y>2?0xcadfe9:0xb5cdd1);
-  block(.535,.60,.013,x+offset,y,-3.412,pane);
- }
+for(const x of [-4.07,4.07])block(.23,.48,roomLength-.1,x,2.88,roomCenter,trim);
+block(8.3,.21,.35,0,3.065,-2.21,trim);
+for(const x of [-3.67,3.67]){
+  shape(new THREE.CylinderGeometry(.17,.17,3.16,22),trim,x,1.58,-3.19);
 }
-block(2.84,1.42,.09,4.10,1.85,-.35,frameMat).rotation.y=Math.PI/2;
-block(2.73,1.31,.04,4.042,1.85,-.35,board).rotation.y=Math.PI/2;
-block(.14,.035,2.70,3.99,1.17,-.35,frameMat);
-const chalk=document.createElement("canvas");
-chalk.width=840;chalk.height=400;
-const chalkInk=chalk.getContext("2d");
-chalkInk.fillStyle="#2f4d43";chalkInk.fillRect(0,0,840,400);
-for(let i=0;i<25;i++){
-  chalkInk.fillStyle=i%2?"rgba(213,225,199,.035)":"rgba(12,29,25,.07)";
-  chalkInk.fillRect((i*79)%150,20+i*15,620+(i*29)%65,9+(i%5)*3);
+const lampMat=new THREE.MeshStandardMaterial({color:0xfff3dc,emissive:0xffddb1,emissiveIntensity:.65});
+for(const x of [-2.8,-.95,.95,2.8])for(const z of [-2.9,-1.38,.3,2.02,3.74,5.46,7.18,8.58]){
+  shape(new THREE.CylinderGeometry(.205,.205,.065,24),lampMat,x,3.13,z).castShadow=false;
 }
-chalkInk.fillStyle="#e1e5ce";chalkInk.font="39px Georgia";
-chalkInk.fillText("Kraft und Bewegung",57,91);
-const chalkMap=new THREE.CanvasTexture(chalk);
-chalkMap.colorSpace=THREE.SRGBColorSpace;
-surface(2.69,1.27,4.018,1.85,-.35,new THREE.MeshStandardMaterial({map:chalkMap,roughness:1}),-Math.PI/2);
-const radiator=material(0xdcdad0);
-for(let i=0;i<26;i++)block(.055,.48,.12,-2.36+i*.077,.51,-3.47,radiator);
-for(const y of [.30,.71])block(2.02,.04,.12,-1.40,y,-3.48,radiator);
-const cabinet=material(0xa19783);
-block(1.54,1.97,.45,-2.84,.995,3.27,cabinet);
-for(const x of [-3.225,-2.455]){
-  block(.744,1.87,.035,x,1.02,3.026,trim);
-  block(.022,.14,.026,x+(x<-2.84?.29:-.29),1.04,2.997,dark);
+const windowMat=material(0x91b4cb,.26);
+for(const x of [-1.31,1.31]){
+  block(2.53,2.51,.07,x,1.82,backWall-0.08,dark);
+  for(const [y,h] of [[.99,.85],[1.86,.75],[2.67,.71]]){
+    block(2.39,h,.025,x,y,backWall-0.126,windowMat);
+  }
+  block(.046,.88,.045,x,1.01,backWall-0.155,dark);
+  block(2.59,.045,.21,x,.55,backWall-0.17,trim);
+  block(2.37,.24,.13,x,.33,backWall-0.12,trim);
 }
-const clock=new THREE.Group();
-clock.position.set(4.09,2.78,1.38);clock.rotation.y=-Math.PI/2;scene.add(clock);
-for(const [radius,depth,z,mat] of [[.155,.035,0,dark],[.139,.009,.021,trim]]){
-  shape(new THREE.CylinderGeometry(radius,radius,depth,40),mat,0,0,z,clock).rotation.x=Math.PI/2;
+function door(x,z,turn){
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=turn;scene.add(g);
+  block(1.17,2.27,.08,0,1.135,0,trim,g);
+  block(1.07,2.18,.065,0,1.09,.051,wood,g);
+  block(.61,1.51,.022,0,1.23,.093,dark,g);
+  block(.56,1.46,.018,0,1.23,.11,glass,g);
+  block(.14,.023,.053,.43,1.02,.12,metal,g);
 }
-for(let i=0;i<12;i++){
-  const angle=i*Math.PI/6;
-  block(.008,.015,.003,.121*Math.sin(angle),.121*Math.cos(angle),.027,dark,clock).rotation.z=-angle;
+door(-2.91,-3.51,0);
+door(-4.10,8.1,Math.PI/2);
+const whiteboard=material(0xf2f0e8,.43);
+block(2.75,1.19,.045,2.40,1.85,-3.53,frameMat);
+block(2.69,1.13,.028,2.40,1.85,-3.498,whiteboard);
+for(const x of [-.91,.41])block(.071,1.77,.12,x,.89,-3.25,dark);
+block(2.18,1.27,.115,-.25,1.83,-3.24,dark);
+block(2.08,1.17,.02,-.25,1.84,-3.173,material(0x171e22,.29));
+const deskMat=material(0xeeeae0);
+block(2.66,.075,.78,1.48,.92,-2.48,deskMat);
+block(2.50,.83,.66,1.48,.445,-2.48,trim);
+block(1.46,.66,.035,1.29,.45,-2.13,wood);
+block(.30,.022,.117,.7,.967,-2.45,dark);
+// Recessed basin: the rim is built in four sections, leaving the bowl visible.
+const sinkX=2.94;
+for(const dx of [-.21,.21])block(.048,.05,.47,sinkX+dx,.906,-2.48,deskMat);
+for(const dz of [-.215,.215])block(.41,.05,.043,sinkX,.906,-2.48+dz,deskMat);
+block(.38,.022,.38,sinkX,.801,-2.48,whiteboard);
+for(const dx of [-.193,.193])block(.016,.115,.40,sinkX+dx,.853,-2.48,whiteboard);
+for(const dz of [-.193,.193])block(.38,.115,.016,sinkX,.853,-2.48+dz,whiteboard);
+block(.035,.21,.035,sinkX,.995,-2.69,metal);
+block(.035,.035,.14,sinkX,1.09,-2.635,metal);
+const seatMat=material(0x33383a);
+const seatGeo=new THREE.SphereGeometry(1,12,8);
+for(const z of [.05,1.87,3.69,5.51,7.33])for(const x of [-2.56,-.94,.94,2.56]){
+  block(1.43,.045,.53,x,.748,z,deskMat);
+  for(const dx of [-.64,.64])for(const dz of [-.21,.21])block(.036,.726,.036,x+dx,.363,z+dz,metal);
+  for(const dx of [-.35,.35]){
+    const cx=x+dx,cz=z+.46;
+    shape(seatGeo,seatMat,cx,.446,cz).scale.set(.222,.034,.206);
+    shape(seatGeo,seatMat,cx,.70,cz+.17).scale.set(.214,.181,.037);
+    block(.03,.25,.032,cx,.56,cz+.17,dark);
+    shape(new THREE.CylinderGeometry(.027,.035,.36,8),dark,cx,.227,cz);
+    for(let i=0;i<5;i++){
+      const angle=i*2*Math.PI/5;
+      block(.019,.025,.235,cx+.104*Math.sin(angle),.058,cz+.104*Math.cos(angle),metal).rotation.y=angle;
+    }
+  }
 }
-block(.009,.10,.003,.032,.038,.03,dark,clock).rotation.z=-.7;
-block(.009,.074,.003,-.032,.012,.031,dark,clock).rotation.z=1.2;
-block(.11,.031,.13,3.99,1.202,-.78,trim);
-block(1.12,2.19,.12,2.45,1.095,3.50,frameMat);
-block(.99,2.11,.043,2.45,1.055,3.416,wood);
-block(.44,.55,.013,2.54,1.60,3.387,glass);
-block(.14,.025,.055,2.09,1.02,3.37,metal);
-for(const x of [-2,1.9]){
- block(1.7,.025,.28,x,3.145,.56,frameMat);
- block(1.58,.018,.20,x,3.126,.56,trim);
+const apparatus=new THREE.Group();
+apparatus.position.set(-1.81,0,-1.82);scene.add(apparatus);
+const apparatusStart=scene.children.length;
+for(const x of [-1.16,1.16])for(const z of [-.36,.36]){
+  block(.047,.72,.047,x,.41,z,metal);
+  shape(new THREE.CylinderGeometry(.037,.037,.028,16),dark,x,.039,z).rotation.x=Math.PI/2;
 }
-for(const x of [-1.57,1.57])for(const z of [-.44,.44])block(.07,.77,.07,x,.385,z,dark);
-block(3.35,.075,1.03,0,.79,0,benchTop);
+block(2.55,.064,.89,0,.785,0,deskMat);
+block(2.01,.036,.83,0,.19,0,deskMat);
+block(.62,.21,.43,-.36,.314,0,metal);
 block(3.03,.046,.16,0,.934,0,metal);
-for(const x of [-1.22,1.17])block(.13,.12,.19,x,.87,0,dark);
+for(const x of [-.99,.99]){
+  for(const y of [.83,.902])block(.26,.014,.23,x,y,0,metal);
+  for(const z of [-.086,.086])for(const dir of [-1,1]){
+    block(.22,.015,.022,x,.865,z,metal).rotation.z=dir*.34;
+  }
+}
 for(const s of [-1,1])block(3.03,.015,.032,0,.968,s*.059,metal);
+// The bumper's left face is the contact point for the front of the wagon.
+block(.069,.080,.146,stopFace+.0345,1.007,0,dark);
+block(.014,.050,.128,stopFace+.007,1.018,0,material(0xae4c29));
 const car = new THREE.Group();scene.add(car);
 block(.21,.062,.141,-.105,1.00,0,orange,car);
 block(.145,.035,.114,-.115,1.044,0,dark,car);
@@ -255,15 +306,15 @@ const pulleyX = 1.76;
 const weightX = pulleyX + .055;
 const pulley=shape(new THREE.CylinderGeometry(.055,.055,.035,32),metal,pulleyX,1.018,0);
 pulley.rotation.x=Math.PI/2;
-block(.27,.055,.10,1.635,.862,-.055,dark);
+block(.38,.035,.10,1.59,.926,-.055,dark);
 block(.075,.17,.08,pulleyX,.947,-.055,dark);
 const weight=shape(new THREE.CylinderGeometry(.027,.027,.063,24),orange,weightX,.855,0);
 const stringH=block(1,.003,.003,0,1.073,0,cord);
 const stringV=block(.003,1,.003,weightX,0,0,cord);
 block(.08,.059,.093,-1.36,1.0,0,dark);
-block(.23,.17,.22,-1.39,.922,.345,dark);
-block(.15,.09,.007,-1.39,.94,.46,metal);
-const blowerLamp=block(.024,.024,.009,-1.45,.978,.464,material(0x68726d));
+block(.23,.15,.20,-1.17,.91,.36,dark);
+block(.205,.081,.008,-1.17,.916,.464,trim);
+for(const x of [-1.231,-1.191,-1.151])block(.020,.017,.012,x,.906,.470,orange);
 const gateOn=material(0xdc7623), gateOff=material(0x344c61);
 const sensors=sliders.map(()=>{
  const group=new THREE.Group();scene.add(group);
@@ -274,15 +325,41 @@ const sensors=sliders.map(()=>{
  block(.025,.112,.026,0,.905,-.145,metal,group);
  return group;
 });
+for(const item of scene.children.slice(apparatusStart))apparatus.add(item);
 scene.add(new THREE.HemisphereLight(0xf6fbff,0xa9a397,2.25));
 const light=new THREE.DirectionalLight(0xffeed9,2.15);
 light.position.set(-2.2,3.05,-2.8);light.castShadow=true;
-Object.assign(light.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:12});
+light.target.position.set(0,0,roomCenter);scene.add(light.target);
+Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:28});
 light.shadow.mapSize.set(1024,1024);light.shadow.normalBias=.018;scene.add(light);
+let impactAudio;
+function armImpactSound(){
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  try {
+    impactAudio ??= new AudioContext();
+    if (impactAudio.state !== "running") impactAudio.resume().catch(()=>{});
+  } catch { /* The simulation remains usable without sound. */ }
+}
+function playImpact(){
+  if (impactAudio?.state !== "running") return;
+  const rate = impactAudio.sampleRate;
+  const buffer = impactAudio.createBuffer(1, Math.ceil(rate*.085), rate);
+  const samples = buffer.getChannelData(0);
+  for(let i=0;i<samples.length;i++){
+    const t=i/rate;
+    samples[i]=.38*(Math.random()*2-1)*Math.exp(-t*105)
+      +.28*Math.sin(2*Math.PI*365*t)*Math.exp(-t*74);
+  }
+  const hit = impactAudio.createBufferSource();
+  hit.buffer=buffer;
+  hit.connect(impactAudio.destination);
+  hit.start();
+}
 function draw(distance=0,active=0){
  travel=distance;passed=active;
  if(!renderer)return;
- const cfg=trial||settings(), x=-1.05+distance*2.15;
+ const cfg=trial||settings(), x=trackStart+distance*sceneUnitsPerMeter;
  car.position.x=x;
  load.visible=cfg.extra>0;
  load.scale.y=1+cfg.extra*.012;
@@ -292,13 +369,12 @@ function draw(distance=0,active=0){
  weight.position.y=.855-distance*.69;
  stringH.scale.x=pulleyX-x;stringH.position.x=(x+pulleyX)/2;
  stringV.scale.y=1.018-weight.position.y;stringV.position.y=(1.018+weight.position.y)/2;
- blowerLamp.material.color.set(fan?0x79d694:0x68726d);
  sensors.forEach((s,i)=>{
   s.visible=i<cfg.gates.length;
-  if(s.visible)s.position.x=-1.05+cfg.gates[i]*2.15;
+  if(s.visible)s.position.x=trackStart+cfg.gates[i]*sceneUnitsPerMeter;
   for(const part of s.children.slice(0,3))part.material=i<active?gateOn:gateOff;
  });
- if(view==="ride")lens.position.set(x-.10,1.23,.035);
+ if(view==="ride")lens.position.set(apparatus.position.x+x-.10,1.23,apparatus.position.z+.035);
  else lens.position.set(camera.x,camera.y,camera.z);
  lens.rotation.set(camera.pitch,camera.yaw-Math.PI,0,"YXZ");
  renderer.render(scene,lens);
@@ -329,78 +405,19 @@ function updateSettings(){
 }
 function lock(running){
   controls.forEach(c=>c.disabled=running);
-  byId("start").disabled=!fan||running;
-  byId("fan").disabled=running;
+  byId("start").disabled=running;
 }
 function reset(){
   cancelAnimationFrame(frame);trial=null;
   byId("live").replaceChildren();
   byId("run").textContent="Noch keine Messung.";
   byId("take").disabled=true;
-  byId("status").textContent=fan?"Bereit":"Gebläse aus";
+  byId("status").textContent="Bereit";
   lock(false);draw();
 }
-let audio, fanVolume, motor, bladeTone, soundEnabled = true;
-function updateFanSound(){
-  const shouldPlay = fan && soundEnabled;
-  if (!audio && !shouldPlay) return;
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) return;
-  if (!audio) {
-    audio = new AudioContext();
-    fanVolume = audio.createGain();
-    fanVolume.gain.value = 0;
-    fanVolume.connect(audio.destination);
-
-    const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-    const air = audio.createBufferSource();
-    air.buffer = buffer;
-    air.loop = true;
-    const filter = audio.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 620;
-    filter.Q.value = .55;
-    air.connect(filter).connect(fanVolume);
-    air.start();
-
-    motor = audio.createOscillator();
-    motor.type = "sine";
-    motor.frequency.value = 40;
-    const motorLevel = audio.createGain();
-    motorLevel.gain.value = .13;
-    motor.connect(motorLevel).connect(fanVolume);
-    motor.start();
-
-    bladeTone = audio.createOscillator();
-    bladeTone.type = "triangle";
-    bladeTone.frequency.value = 80;
-    const bladeLevel = audio.createGain();
-    bladeLevel.gain.value = .04;
-    bladeTone.connect(bladeLevel).connect(fanVolume);
-    bladeTone.start();
-  }
-  if (shouldPlay && audio.state !== "running") audio.resume().catch(() => {});
-  const now = audio.currentTime;
-  fanVolume.gain.setTargetAtTime(shouldPlay ? .14 : 0, now, shouldPlay ? .22 : .12);
-  motor.frequency.setTargetAtTime(shouldPlay ? 54 : 31, now, .24);
-  bladeTone.frequency.setTargetAtTime(shouldPlay ? 108 : 62, now, .24);
-}
-byId("sound").onclick = () => {
-  soundEnabled = !soundEnabled;
-  byId("sound").textContent = soundEnabled ? "Ton an" : "Ton aus";
-  byId("sound").setAttribute("aria-pressed", String(soundEnabled));
-  updateFanSound();
-};
-byId("fan").onclick=()=>{
-  fan=!fan;
-  updateFanSound();
-  byId("fan").textContent=fan?"Gebläse ausschalten":"Gebläse einschalten";
-  reset();
-};
 byId("reset").onclick=reset;
 byId("start").onclick=()=>{
+  armImpactSound();
   reset();lock(true);
   const s=settings();
   const force=s.hang/1000*9.81;
@@ -423,7 +440,8 @@ byId("start").onclick=()=>{
     }
     draw(.5*a*t*t,displayed);
     if(t<end){frame=requestAnimationFrame(animate);return;}
-    byId("status").textContent="Messung beendet";
+    playImpact();
+    byId("status").textContent="Messung beendet · Wagen am Endanschlag";
     byId("take").disabled=false;
     lock(false);
   }
