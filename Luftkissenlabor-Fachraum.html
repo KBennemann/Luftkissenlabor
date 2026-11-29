@@ -8,23 +8,21 @@
 </style>
 <main>
 <header><small>EF PHYSIK · 2. NEWTONSCHES AXIOM</small><h1>Fahrbahnlabor</h1><p>Wie beeinflussen Zugkraft und Gesamtmasse die Beschleunigung?</p></header>
-<details><summary>So führst du eine Messreihe durch</summary><p>Stelle die Massen ein und löse den Haltemagneten. Die Uhr startet beim Loslassen. Zu jeder Lichtschranke erscheinen die Verdunkelungszeit und die Zeit vom Loslassen bis zur zeitlichen Mitte der Verdunkelung. Aus Blendenbreite geteilt durch Unterbrechungsdauer erhältst du die mittlere Geschwindigkeit während der Durchfahrt.</p><p><strong>Kraft ändern:</strong> Erhöhe die Zugmasse um 10 g und nimm zugleich 10 g vom Wagen. <strong>Masse ändern:</strong> Halte die Zugmasse gleich und ändere nur die Zusatzmasse. Übernimm nach jeder Fahrt die Messwerte und vergleiche die Läufe. Für den Start aus der Ruhe kannst du bei gleichmäßiger Beschleunigung mit der selbst berechneten Geschwindigkeit und der Zeit seit dem Loslassen a = v/t bestimmen.</p><p>Modell: starre, masselose Schnur, ideale Umlenkrolle und wahlweise eine ideale Bahn oder eine konstante Restreibung von 0,025 N entgegen der Bewegung. Die Reibung ist eine vereinfachte Modellannahme. Die Lichtschranken erfassen die Messwerte vor dem Stoß. Der Wagen wird am Bahnende durch einen Anschlag gestoppt, kurz bevor die Zugmasse den Boden erreicht.</p></details>
+<details><summary>So führst du eine Messreihe durch</summary><p>Stelle die Massen ein und löse den Haltemagneten. Er startet die Zeitmessung. Nach 0,80 m stoppt die Lichtschranke die Uhr. Der Wagen fährt bis zum Endanschlag weiter.</p><p>Übernimm jeden Lauf ins Messprotokoll und werte die Zeiten wie auf dem Arbeitsblatt aus.</p><p>Das Applet modelliert eine reibungsfreie Bahn mit idealer Umlenkrolle.</p></details>
 <div class="lab">
 <section class="scene" aria-label="Versuchsraum"><canvas tabindex="0" width="920" height="480" aria-label="Interaktiver 3D-Raum mit Experimentierbahn, Wagen und Hängegewicht"></canvas>
 <div class="toolbar" aria-label="Kameraperspektiven"><button data-view="overview">Übersicht</button><button data-view="room">Fachraum</button><button data-view="windows">Fensterseite</button><button data-view="side">Seite</button><button data-view="pulley">Umlenkrolle</button><button data-view="ride">Mitfahren</button></div>
 <div class="toolbar" aria-label="Im Raum gehen"><button data-walk="a" aria-label="Nach links gehen">←</button><button data-walk="w" aria-label="Vorwärts gehen">↑</button><button data-walk="s" aria-label="Rückwärts gehen">↓</button><button data-walk="d" aria-label="Nach rechts gehen">→</button><small id="cameraHelp">Ziehen: umsehen · Pfeile oder WASD: gehen</small></div>
 <div class="toolbar"><button id="start" class="primary">Haltemagnet lösen</button><button id="reset">Zurücksetzen</button><output id="status" aria-live="polite">Bereit</output></div></section>
 <aside><h2>Versuchsaufbau</h2>
-<label>Zugmasse <output id="hangOut"></output><input id="hang" type="range" min="5" max="60" step="5" value="15"></label>
-<label>Zusatzmasse am Wagen <output id="extraOut"></output><input id="extra" type="range" min="0" max="250" step="5" value="30"></label>
-<p><small>Wagen ohne Zusatzmasse: 170 g</small><br><output id="total"></output></p>
-<div id="gatePositions"></div>
-<label><input id="friction" type="checkbox"> Restreibung einschalten</label>
-<label>Blendenbreite <select id="blade"><option value=".025">2,5 cm</option><option value=".05" selected>5 cm</option><option value=".10">10 cm</option></select></label>
+<label>Fallmasse <output id="hangOut"></output><input id="hang" type="range" min="2" max="60" step="1" value="5"></label>
+<label>Wagenmasse <output id="wagonOut"></output><input id="wagon" type="range" min="100" max="500" step="1" value="200"></label>
+<p><output id="total"></output></p>
+<p>Messstrecke <strong id="distance"></strong><br><small>Vom Haltemagneten bis zur Lichtschranke</small></p>
 <label>Wiedergabe <select id="speed"><option value="1">Normal</option><option value=".25">Zeitlupe</option></select></label>
 </aside></div>
-<section class="log"><h2>Messwerte</h2><p id="run">Noch keine Messung.</p><div class="scroll"><table><thead><tr><th>Lichtschranke</th><th>Verdunkelungszeit (s)</th><th>Zeit seit dem Loslassen (s)</th></tr></thead><tbody id="live"></tbody></table></div>
-<h2>Messprotokoll</h2><div class="toolbar"><button id="take" disabled>Lauf übernehmen</button><button id="csv" disabled>CSV speichern</button></div><div class="scroll"><table><thead><tr><th>Lauf / Schranke</th><th>Verdunkelungszeit (s)</th><th>Zeit seit dem Loslassen (s)</th></tr></thead><tbody id="saved"></tbody></table></div></section>
+<section class="log"><h2>Messwerte</h2><p id="run">Noch keine Messung.</p><div class="scroll"><table><thead><tr><th>Strecke s (m)</th><th>Fahrzeit t (s)</th></tr></thead><tbody id="live"></tbody></table></div>
+<h2>Messprotokoll</h2><div class="toolbar"><button id="take" disabled>Lauf übernehmen</button><button id="csv" disabled>CSV speichern</button></div><div class="scroll"><table><thead><tr><th>Lauf</th><th>Fallmasse (kg)</th><th>Wagenmasse (kg)</th><th>Strecke s (m)</th><th>Fahrzeit t (s)</th></tr></thead><tbody id="saved"></tbody></table></div></section>
 </main>
 <script>/*
 The MIT License
@@ -61,18 +59,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>
 const byId = id => document.getElementById(id);
 const canvas = document.querySelector("canvas");
-const sliders = [18,54].map((position,i)=>{
-  const label=document.createElement("label");
-  const readout=document.createElement("output");
-  const slider=document.createElement("input");
-  slider.type="range";slider.step="1";slider.min="10";slider.max="78";slider.value=position;
-  label.append("Lichtschranke "+(i+1)+" bei ",readout,slider);
-  byId("gatePositions").append(label);
-  return {readout,slider};
-});
-const controls = ["hang","extra","blade","speed","friction"].map(byId).concat(sliders.map(g=>g.slider));
+const controls = ["hang","wagon","speed"].map(byId);
 const format = (n, digits=3) => n.toFixed(digits).replace(".",",");
-const frictionForce = .025;
+const measurementDistance = .8;
 const roomWidth = 8.4;
 const frontWall = -3.6;
 const backWall = 9.0;
@@ -85,9 +74,8 @@ const limit = (stopFace - trackStart) / sceneUnitsPerMeter;
 let trial = null, frame = 0, records = [];
 function settings(){
   const hang = +byId("hang").value;
-  const extra = +byId("extra").value;
-  return {hang, extra,total:170+extra+hang, blade:+byId("blade").value,
-    gates:sliders.map(g=>+g.slider.value/100), friction:byId("friction").checked?frictionForce:0, speed:+byId("speed").value};
+  const wagon = +byId("wagon").value;
+  return {hang, wagon, total:wagon+hang, speed:+byId("speed").value};
 }
 const camera = {x:-3.69,y:1.67,z:.50,yaw:2.62,pitch:-.20};
 let view="free", travel=0, passed=0, pointer;
@@ -319,7 +307,7 @@ block(.23,.15,.20,-1.17,.91,.36,dark);
 block(.205,.081,.008,-1.17,.916,.464,trim);
 for(const x of [-1.231,-1.191,-1.151])block(.020,.017,.012,x,.906,.470,orange);
 const gateOn=material(0xdc7623), gateOff=material(0x344c61);
-const sensors=sliders.map(()=>{
+const sensor=(()=>{
  const group=new THREE.Group();scene.add(group);
  block(.043,.21,.036,0,1.025,-.145,gateOff,group);
  block(.043,.034,.32,0,1.13,.002,gateOff,group);
@@ -327,7 +315,12 @@ const sensors=sliders.map(()=>{
  block(.08,.025,.20,0,.843,-.25,dark,group);
  block(.025,.112,.026,0,.905,-.145,metal,group);
  return group;
-});
+})();
+sensor.position.x=trackStart+measurementDistance*sceneUnitsPerMeter;
+const markerLength=measurementDistance*sceneUnitsPerMeter;
+const marker=material(0x12786b);
+block(markerLength,.009,.018,trackStart+markerLength/2,.961,.085,marker);
+for(const x of [trackStart,sensor.position.x])block(.015,.01,.055,x,.962,.085,marker);
 for(const item of scene.children.slice(apparatusStart))apparatus.add(item);
 scene.add(new THREE.HemisphereLight(0xf6fbff,0xa9a397,2.25));
 const light=new THREE.DirectionalLight(0xffeed9,2.15);
@@ -364,20 +357,17 @@ function draw(distance=0,active=0){
  if(!renderer)return;
  const cfg=settings(), x=trackStart+distance*sceneUnitsPerMeter;
  car.position.x=x;
- load.visible=cfg.extra>0;
- load.scale.y=cfg.extra/65;
+ load.visible=cfg.wagon>100;
+ load.scale.y=(cfg.wagon-100)/100;
  load.position.y=1.061+.015*load.scale.y;
- blade.scale.x=cfg.blade*2.15;
+ blade.scale.x=.05*sceneUnitsPerMeter;
  blade.position.x=-blade.scale.x/2;
  weight.scale.y=.35+cfg.hang/60;
  const weightTop=.8865-distance*.69+.0315*(weight.scale.y-1);
  weight.position.y=weightTop-.0315*weight.scale.y;
  stringH.scale.x=pulleyX-x;stringH.position.x=(x+pulleyX)/2;
  stringV.scale.y=1.018-weightTop;stringV.position.y=(1.018+weightTop)/2;
- sensors.forEach((s,i)=>{
-  s.position.x=trackStart+cfg.gates[i]*sceneUnitsPerMeter;
-  for(const part of s.children.slice(0,3))part.material=i<active?gateOn:gateOff;
- });
+ for(const part of sensor.children.slice(0,3))part.material=active?gateOn:gateOff;
  if(view==="ride")lens.position.set(apparatus.position.x+x-.10,1.23,apparatus.position.z+.035);
  else lens.position.set(camera.x,camera.y,camera.z);
  lens.rotation.set(camera.pitch,camera.yaw-Math.PI,0,"YXZ");
@@ -389,15 +379,10 @@ function row(values){
   return tr;
 }
 function updateSettings(){
-  const [first,second]=sliders;
-  first.slider.max=String(+second.slider.value-6);
-  second.slider.min=String(+first.slider.value+6);
-  sliders.forEach(({readout,slider})=>{
-    readout.textContent=format(+slider.value/100,2)+" m";
-  });
   const s=settings();
   byId("hangOut").textContent=s.hang+" g";
-  byId("extraOut").textContent=s.extra+" g";
+  byId("wagonOut").textContent=s.wagon+" g";
+  byId("distance").textContent=format(measurementDistance,2)+" m";
   byId("total").textContent="Gesamtmasse: "+s.total+" g";
   draw();
 }
@@ -419,22 +404,19 @@ byId("start").onclick=()=>{
   reset();lock(true);
   const s=settings();
   const force=s.hang/1000*9.81;
-  const a=(force-s.friction)/(s.total/1000);
+  const a=force/(s.total/1000);
   const end=Math.sqrt(2*limit/a);
-  trial={...s,measurements:s.gates.map((x,i)=>{
-    const t=Math.sqrt(2*x/a);
-    const exit=Math.sqrt(2*(x+s.blade)/a);
-    return {i:i+1,exit,duration:exit-t,elapsed:(t+exit)/2};
-  })};
+  trial={...s, time:Math.sqrt(2*measurementDistance/a)};
   byId("status").textContent="Messung läuft";
-  byId("run").textContent="Zugmasse: "+s.hang+" g · Gesamtmasse: "+s.total+" g · Restreibung: "+format(s.friction)+" N";
-  let startTime, displayed=0;
+  byId("run").textContent="Zeitmessung vom Loslassen bis zur Lichtschranke.";
+  let startTime, displayed=false;
   function animate(now){
     startTime ??=now;
     const t=Math.min(end,(now-startTime)*s.speed/1000);
-    while(displayed<trial.measurements.length && trial.measurements[displayed].exit<=t){
-      const m=trial.measurements[displayed++];
-      byId("live").append(row(["L"+m.i,format(m.duration,4),format(m.elapsed,4)]));
+    if(!displayed && t>=trial.time){
+      displayed=true;
+      byId("live").append(row([format(measurementDistance,2),format(trial.time,4)]));
+      byId("status").textContent="Lichtschranke erreicht · Zeitmessung gestoppt";
     }
     draw(.5*a*t*t,displayed);
     if(t<end){frame=requestAnimationFrame(animate);return;}
@@ -446,14 +428,13 @@ byId("start").onclick=()=>{
   frame=requestAnimationFrame(animate);
 };
 byId("take").onclick=()=>{
-  const number=records.length+1;
-  const rows=trial.measurements.map(m=>[number+" / L"+m.i,format(m.duration,4),format(m.elapsed,4)]);
-  records.push(rows);
-  rows.forEach(values=>byId("saved").append(row(values)));
+  const values=[records.length+1,format(trial.hang/1000),format(trial.wagon/1000),format(measurementDistance,2),format(trial.time,4)];
+  records.push(values);
+  byId("saved").append(row(values));
   byId("take").disabled=true;byId("csv").disabled=false;
 };
 byId("csv").onclick=()=>{
-  const contents=["Lauf / Schranke;Verdunkelungszeit (s);Zeit seit dem Loslassen (s)",...records.flat().map(r=>r.join(";"))].join("\n");
+  const contents=["Lauf;Fallmasse (kg);Wagenmasse (kg);Strecke s (m);Fahrzeit t (s)",...records.map(r=>r.join(";"))].join("\n");
   const url=URL.createObjectURL(new Blob(["\uFEFF",contents],{type:"text/csv;charset=utf-8"}));
   const link=document.createElement("a");link.href=url;link.download="Luftkissenbahn-Messprotokoll.csv";link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
